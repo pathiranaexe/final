@@ -1,0 +1,34 @@
+{% extends "format.html" %}
+
+{% block head %}Register{% endblock %}
+{%block button %}
+<a href="{{ url_for('index') }}" class="btn btn-outline-success login"
+    style="margin-top: 15px; text-decoration: none; font-weight: bold;">Back to Home</a>
+{% endblock %}
+
+{% block content %}
+<!-- Registration form or content goes here -->
+<form method="post" style="display: flex; justify-content: center; align-items: center; min-height: 80vh;"
+    action="{{ url_for('register') }}">
+    <div
+        style="width: 400px; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px black; background:rgba(125, 221, 176, 0.43)">
+        <input type="text" placeholder="Username" class="form-control mb-3" name="username" required>
+        <input type="text" placeholder="Display Name" class="form-control mb-3" name="display_name" required>
+        <input type="password" placeholder="Password" class="form-control mb-3" name="password" required>
+        <input type="password" placeholder="Confirm Password" class="form-control mb-3" name="confirm_password"
+            required>
+        <button type="submit" class="btn btn-success">Register</button>
+        <!-- Display any flashed messages under the input box -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flashes" style="margin-top: 15px;">
+            {% for category, message in messages %}
+            <div class="{{ category }}" style="color: #101010; font-weight: bold;">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+    </div>
+</form>
+{% endblock %}

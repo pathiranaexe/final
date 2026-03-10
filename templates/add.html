@@ -1,0 +1,102 @@
+{% extends "format.html" %}
+
+{% block head %}To DO: {{title}}{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+<a href="{{ url_for('planning') }}" class="btn btn-outline-success" style="margin-top: 30px;">← Back</a>
+</div>
+
+<div class ="tile">
+    <!-- Tile content goes here -->
+    <div style= "display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="margin-bottom: 16px;color:black;">Your list <u>{{title}}</u>:</h2>
+    </div>
+    <form action="{{url_for('add', title = title)}}" class = "d-flex gap-2 align-items-center" method="post">
+            <input type="text" name="des" class="form-control flex-grow-1" autocomplete="off" placeholder="Item Title" style="width: 650px; height: 45px;">
+            <button type="submit" class="btn btn-outline-dark py-2"> <b>ADD!</b> </button>
+    </form>
+        <!--if no list items-->
+        <!-- Display any flashed messages under the input box -->
+        {% with messages=get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flashes" style="margin-top: 15px;">
+                {% for category, message in messages %}
+                <div class="{{ category }}" style="color:rgb(57, 68, 213); font-weight: bold;">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+        {% if items %}
+                <table class="table table-hover">
+                    <tr>
+                        <th>Check item</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                    {% for item in items %}
+                        <tr>
+                            <td style=" font-size:20px;" type="checkbox" name=" 
+                            data-id="{{ item[0] }}" onclick="updateItem(this)" >
+                                {{item[0]}}
+                            </td>
+                            <td ><input 
+                                    type="checkbox" 
+                                    data-id="{{ item[2] }}"
+                                    style="width: 20px; height: 20px;" 
+                                    class="todo-checkbox" 
+                                    {% if item[1] %}checked{% endif %}
+                                    onchange="updateItem(this)">
+                            </td>
+                            <td>
+                            <!-- Trigger Button -->
+                            <button type="button"
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#modal-{{ item[2] }}"
+                                    style="background: transparent !important; border: none;">
+                                <img src="{{ url_for('static', filename='cross.png') }}"
+                                    alt="delete button" style="height:22px">
+                            </button>
+
+                            <!-- Modal -->
+                            <div class="modal fade"
+                                id="modal-{{ item[2] }}"
+                                data-bs-backdrop="static"
+                                data-bs-keyboard="false"
+                                tabindex="-1"
+                                aria-labelledby="modalLabel-{{ item[2] }}"
+                                aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="modalLabel-{{ item[2] }}">Delete Confirmation</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you wanna delete this item?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Nopeee</button>
+                                    <a href="{{ url_for('delete', item_id=item[2], list_id=item[3]) }}">
+                                    <button type="button" class="btn btn-primary">Yes, Get rid of it</button>
+                                    </a>
+                                </div>
+                                </div>
+                            </div>
+                            </div>
+
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </table>
+        {%else%}
+        <p style="color: #101010; font-weight: bold;">No items in this list yet. Add some!</p>
+        {% endif %}
+</div>
+{% endblock %}
+
+{% block button %}
+<a href="{{ url_for('logout') }}" class="btn btn-outline-success login"
+    style="margin-top: 15px; text-decoration: none; font-weight: bold;">Log Out from {{name}}</a>
+<p style="min-height: 82vh;"></p>
+{% endblock %}

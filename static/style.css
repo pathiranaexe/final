@@ -1,0 +1,58 @@
+body.fade-out {
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+
+body {
+    margin: 16px;
+    background-image: url("bg dark.PNG");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 1;
+    transition: opacity 0.4s;
+}
+
+table tr td,
+table tr th {
+    background-color: rgba(25, 190, 174, 0.0) !important;
+    border-color: rgba(31, 60, 37, 0.5) !important;
+    text-align: justify;
+}
+
+table {
+    box-shadow: rgba(130, 240, 150, 0);
+}
+
+.tile {
+    min-height: 70vh;
+    margin: 30px auto;
+    max-width: 800px;
+    background: rgba(90, 217, 133, 0.614);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(23, 24, 23);
+    padding: 32px;
+    position: relative;
+}
+
+.stat {
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+a:hover {
+    color: rgb(69, 200, 69);
+}
+
+.into {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px"
+
+}

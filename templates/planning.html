@@ -1,0 +1,83 @@
+{% extends 'format.html' %}
+{% block head %}
+    Planning
+{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-success" style="margin-top: 30px;">← Back</a>
+    </div>
+
+    <div class="tile">
+        <p style="font-weight: 600; color: rgba(34, 43, 38, 0.86); text-align: center;">-----------------------------Welcome back {{ display }}!-------------------------------------</p>
+
+        <div class="into">
+        <h2 style="text-decoration: underline; color: black; margin: 0;">Your To-do Lists</h2>
+        <a href="{{ url_for('create') }}" class="btn btn-outline-dark" style="text-decoration: none; font-weight: bold;">Create a new list</a>
+        </div>
+
+        {% if lists %}
+        <div style="color: rgba(0, 0, 0, 0.58);">
+            <table class="table table-hover">
+            <thead>
+                <tr>
+                <th>List Name</th>
+                <th>Status</th>
+                <th width="10%"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for list in lists %}
+                <tr>
+                    <td style="font-size: 20px;">
+                    <a href="{{ url_for('add', data=list.2) }}">{{ list.2 }}</a>
+                    </td>
+                    {% if list.3 == 0 %}
+                    {% set status = 'pending' %}
+                    {% set color = 'rgb(57, 68, 213)' %}
+                    {% else %}
+                    {% set status = 'complete :)' %}
+                    {% set color = 'rgb(18, 89, 57)' %}
+                    {% endif %}
+                    <td class="stat" style="color: {{ color }};">{{ status }}</td>
+                    <td>
+                    <!-- Trigger Modal -->
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#deleteModal-{{ loop.index }}" style="background: transparent !important; border: none;"><img src="{{ url_for('static', filename='cross.png') }}" alt="delete button" style="height: 22px;" /></button>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="deleteModal-{{ loop.index }}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalLabel-{{ loop.index }}" aria-hidden="true">
+                        <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="modalLabel-{{ loop.index }}">Delete List Confirmation</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                            Are you sure you want to delete the list "<strong>{{ list.2 }}</strong>"?
+                            </div>
+                            <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Nopeee</button>
+                            <a href="{{ url_for('delete', id=list.2, list_id=list.0) }}"><button type="button" class="btn btn-primary">Yes, Get rid of it</button></a>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="no_list" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 40vh;">
+            <p style="font-weight: 600;">You have no lists yet.</p>
+            <p style="font-weight: 600;">Create a new list to get started!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block button %}
+    <a href="{{ url_for('logout') }}" class="btn btn-outline-success login" style="margin-top: 15px; text-decoration: none; font-weight: bold;">Log Out from {{ name }}</a>
+    <p style="min-height: 82vh;"></p>
+{% endblock %}

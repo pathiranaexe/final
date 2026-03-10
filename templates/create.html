@@ -1,0 +1,41 @@
+{% extends 'format.html' %}
+{% block head %}
+  Planning
+{% endblock %}
+{% block content %}
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <a href="{{ url_for('planning') }}" class="btn btn-outline-success" style="margin-top: 30px;">← Back</a>
+  </div>
+  <div class="tile">
+    <div style="justify-content: space-between;">
+    <!-- Tile content goes here -->
+    <u style="color:black; font-size: 30px;">Create To-do list:</u> 
+    <!-- Display any flashed messages under the input box -->
+    {% with messages=get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes" style="margin-top: 15px;">
+          {% for category, message in messages %}
+            <div class="{{ category }}" style="color:rgb(57, 68, 213); font-weight: bold; font-size: 21px">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+  </div>
+    <form action="{{ url_for('create') }}" style="display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 40vh" method="post">
+      <input type="text" name="ListTitle" class="form-control mb-3" autocomplete="off" placeholder="Title Name" />
+      <br />
+      <!-- add create button -->
+      <button type="submit" class="btn btn-outline-dark"><b>CREATE!</b></button>
+    </form>
+  </div>
+{% endblock %}
+{% block button %}
+  <a href="{{ url_for('logout') }}" class="btn btn-outline-success login" style="margin-top: 15px;
+            text-decoration: none;
+            font-weight: bold">Log Out from {{ name }}</a>
+  <p style="min-height: 82vh;"></p>
+{% endblock %}
